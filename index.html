@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trillium Crest Renovations | London, Ontario</title>
+
+  <!-- Google Fonts: Montserrat (uppercase display headings) & Inter (body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    /**
+     * Tailwind configuration defining Trillium Crest Renovations brand colors,
+     * typography families, and subtle architectural shadows.
+     */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F2342',
+              dark: '#09162B',
+              light: '#1A3663',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#D7B97E',
+              dark: '#A3813E',
+            },
+            warmwhite: '#F9F8F6',
+            softslate: '#EAECEF',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(15, 35, 66, 0.12)',
+            elevated: '0 20px 45px -15px rgba(15, 35, 66, 0.2)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and base surface styling */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+      background-color: #F9F8F6;
+      color: #0F2342;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* Before & After slider container and handle styling */
+    .ba-container {
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
+    }
+
+    .ba-after-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ba-before-layer {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 2px solid #C5A059;
+    }
+
+    /* Keep SVG un-squished inside the clipped before layer */
+    .ba-stage-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-width: 100%;
+    }
+
+    .ba-before-layer .ba-stage-svg {
+      width: var(--ba-container-width, 100%);
+      max-width: none;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background-color: #0F2342;
+      border: 2px solid #C5A059;
+      color: #C5A059;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      cursor: ew-resize;
+      z-index: 20;
+    }
+
+    /* Range input custom styling */
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #D6DBE2;
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -6px;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #0F2342;
+      border: 3px solid #C5A059;
+    }
+  </style>
+</head>
+<body class="bg-warmwhite text-navy antialiased selection:bg-gold selection:text-navy">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-navy-dark text-warmwhite text-xs py-2 px-4 sm:px-6 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="text-gold font-medium tracking-wide">London &amp; Southwestern Ontario</span>
+        <span class="hidden sm:inline text-warmwhite/50">|</span>
+        <span>Founder: <strong>Barzan</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:2042902804" class="hover:text-gold transition-colors">204-290-2804</a>
+        <span class="text-warmwhite/50">•</span>
+        <a href="mailto:trilliumcrest@gmail.com" class="hover:text-gold transition-colors">trilliumcrest@gmail.com</a>
+        <span class="hidden md:inline text-warmwhite/50">•</span>
+        <a href="#top" class="hidden md:inline hover:text-gold transition-colors">trilliumcrest.ca</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Header -->
+  <header id="top" class="sticky top-0 z-40 bg-navy/95 backdrop-blur border-b border-gold/30 text-warmwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand Logo Mark + Wordmark -->
+      <a href="#home" class="flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-gold rounded-lg">
+        <!-- Custom Architectural Roofline & Trillium Flower SVG -->
+        <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Trillium Crest Renovations Logo">
+          <rect x="2" y="2" width="60" height="60" rx="10" fill="#09162B" stroke="#C5A059" stroke-width="1.5" />
+          <!-- Architectural Roofline -->
+          <path d="M10 34L32 14L54 34" stroke="#C5A059" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M16 34.5L32 20L48 34.5" stroke="#D7B97E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Stylized Three-Petal Trillium Flower -->
+          <path d="M32 27C34.4 31.2 35.2 34.8 32 38.2C28.8 34.8 29.6 31.2 32 27Z" fill="#C5A059" />
+          <path d="M23.5 39.5C27.2 37.2 30.2 37.2 32.5 40.5C29.3 42.6 26.2 42 23.5 39.5Z" fill="#C5A059" />
+          <path d="M40.5 39.5C36.8 37.2 33.8 37.2 31.5 40.5C34.7 42.6 37.8 42 40.5 39.5Z" fill="#C5A059" />
+          <!-- Base Accent Line -->
+          <line x1="18" y1="48" x2="46" y2="48" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <div>
+          <div class="font-display font-bold text-sm sm:text-base tracking-wider text-warmwhite leading-tight">
+            Trillium Crest
+          </div>
+          <div class="font-display text-[10px] sm:text-xs tracking-[0.22em] text-gold font-semibold">
+            Renovations
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 text-xs font-display font-semibold tracking-wider">
+        <a href="#home" class="text-warmwhite/90 hover:text-gold transition-colors">Home</a>
+        <a href="#services" class="text-warmwhite/90 hover:text-gold transition-colors">Services</a>
+        <a href="#gallery" class="text-warmwhite/90 hover:text-gold transition-colors">Project Gallery</a>
+        <a href="#process" class="text-warmwhite/90 hover:text-gold transition-colors">Our Process</a>
+        <a href="#estimator" class="text-warmwhite/90 hover:text-gold transition-colors">Estimator</a>
+        <a href="#quote" class="bg-gold hover:bg-gold-light text-navy px-4 py-2.5 rounded-lg font-bold transition-colors shadow">
+          Request a Quote
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        class="lg:hidden p-2.5 rounded-lg border border-gold/40 text-gold hover:bg-navy-light transition-colors"
+      >
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="lg:hidden hidden bg-navy-dark border-t border-gold/25 px-4 py-4 space-y-2 text-xs font-display font-semibold tracking-wider">
+      <a href="#home" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-navy-light hover:text-gold">Home</a>
+      <a href="#services" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-navy-light hover:text-gold">Services</a>
+      <a href="#gallery" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-navy-light hover:text-gold">Project Gallery</a>
+      <a href="#process" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-navy-light hover:text-gold">Our Process</a>
+      <a href="#estimator" class="mobile-nav-link block py-2.5 px-3 rounded-lg hover:bg-navy-light hover:text-gold">CAD Estimator</a>
+      <a href="#quote" class="mobile-nav-link block py-3 px-3 rounded-lg bg-gold text-navy text-center font-bold">Request a Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="relative bg-navy text-warmwhite overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-light border border-gold/40 text-gold text-xs font-display font-semibold tracking-widest">
+            <span>London, ON • Renovations &amp; Finishing</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-warmwhite">
+            Crafted Renovations Built on <span class="text-gold">Precision</span> &amp; Trust
+          </h1>
+
+          <p class="text-base sm:text-lg text-warmwhite/85 leading-relaxed max-w-2xl">
+            Trillium Crest Renovations is a London, Ontario-based residential renovation and interior finishing company dedicated to clean craftsmanship, transparent pricing, and reliable timelines. Founded by Barzan, we specialize in full-gut bathroom remodels, alcove tub and surround replacements, kitchen and basement upgrades, and precision multi-coat interior painting for homeowners, landlords, and property managers across London and Southwestern Ontario.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#estimator" class="bg-gold hover:bg-gold-light text-navy font-display font-bold text-xs sm:text-sm tracking-wider px-6 py-4 rounded-xl transition-all shadow-lg">
+              Launch CAD Estimator
+            </a>
+            <a href="#quote" class="bg-navy-light hover:bg-navy-dark text-warmwhite border border-gold/50 font-display font-semibold text-xs sm:text-sm tracking-wider px-6 py-4 rounded-xl transition-all">
+              Book Walkthrough
+            </a>
+          </div>
+
+          <!-- Trust Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-warmwhite/15 max-w-xl">
+            <div>
+              <div class="font-display font-bold text-lg sm:text-xl text-gold">13% HST</div>
+              <div class="text-xs text-warmwhite/75">Transparent CAD Quotes</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-lg sm:text-xl text-gold">2-Coat</div>
+              <div class="text-xs text-warmwhite/75">Trim, Walls &amp; Metal</div>
+            </div>
+            <div>
+              <div class="font-display font-bold text-lg sm:text-xl text-gold">Written</div>
+              <div class="text-xs text-warmwhite/75">Scope &amp; Change Orders</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Summary Card on Right -->
+        <div class="lg:col-span-5">
+          <div class="bg-warmwhite text-navy rounded-2xl p-6 sm:p-8 shadow-elevated border-t-4 border-gold space-y-5">
+            <div class="flex items-center justify-between border-b border-softslate pb-4">
+              <div>
+                <p class="text-xs font-display font-bold tracking-widest text-gold-dark">Direct Contractor Desk</p>
+                <h2 class="text-xl font-bold text-navy mt-0.5">Barzan • Trillium Crest</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-softslate text-navy text-xs font-semibold">London, ON</span>
+            </div>
+
+            <p class="text-sm text-navy/80 leading-relaxed">
+              Every project begins with an itemized CAD estimate, thorough job-site protection, and clear written scope agreements so there are never any surprise costs.
+            </p>
+
+            <div class="space-y-3 text-sm bg-softslate/70 p-4 rounded-xl">
+              <div class="flex items-center justify-between">
+                <span class="text-navy/70 font-medium">Phone:</span>
+                <a href="tel:2042902804" class="font-semibold text-navy hover:text-gold-dark">204-290-2804</a>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-navy/70 font-medium">Email:</span>
+                <a href="mailto:trilliumcrest@gmail.com" class="font-semibold text-navy hover:text-gold-dark">trilliumcrest@gmail.com</a>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-navy/70 font-medium">Website:</span>
+                <span class="font-semibold text-navy">trilliumcrest.ca</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-navy/70 font-medium">Service Area:</span>
+                <span class="font-semibold text-navy">London &amp; SW Ontario</span>
+              </div>
+            </div>
+
+            <a href="#gallery" class="block w-full text-center py-3 px-4 rounded-xl bg-navy hover:bg-navy-light text-warmwhite font-display font-semibold text-xs tracking-wider transition-colors">
+              Explore Before &amp; After Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-16 lg:py-24 bg-warmwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-12">
+          <p class="text-xs font-display font-bold tracking-[0.2em] text-gold-dark mb-2">Core Capabilities</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">
+            Renovation &amp; Painting Services
+          </h2>
+          <p class="mt-3 text-navy/75 text-sm sm:text-base leading-relaxed">
+            Tailored for London homeowners, landlords, and property managers seeking durable materials, clean lines, and dependable project execution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <article class="bg-white rounded-2xl p-6 border border-softslate shadow-card flex flex-col justify-between hover:border-gold transition-colors">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-sm">01</div>
+              <h3 class="text-lg font-bold text-navy">Full-Gut Bathroom Remodels</h3>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Complete tear-out to studs, subfloor leveling, wet-zone waterproofing, porcelain tile, vanity and quartz top installation, plumbing/electrical coordination, and crisp trim finishing.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy/70">Typical: $14,300 – $22,500 + HST</span>
+              <button type="button" onclick="selectEstimatorService('bathroom')" class="font-display font-bold text-gold-dark hover:text-navy">Estimate →</button>
+            </div>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="bg-white rounded-2xl p-6 border border-softslate shadow-card flex flex-col justify-between hover:border-gold transition-colors">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-sm">02</div>
+              <h3 class="text-lg font-bold text-navy">Alcove Tub &amp; Surround Replacements</h3>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Removal of dated tubs and surrounds, valve and drain updates, moisture-resistant backer boards, and grout-free acrylic/solid-surface panels or custom porcelain tile surrounds.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy/70">Typical: $3,500 – $9,200 + HST</span>
+              <button type="button" onclick="selectEstimatorService('tub')" class="font-display font-bold text-gold-dark hover:text-navy">Estimate →</button>
+            </div>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="bg-white rounded-2xl p-6 border border-softslate shadow-card flex flex-col justify-between hover:border-gold transition-colors">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-sm">03</div>
+              <h3 class="text-lg font-bold text-navy">2-Bedroom Apartment 2-Coat Repaints</h3>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Full turnover and refresh painting for 2-bedroom apartments (~850–1,000 sq. ft.) with 2 coats on ceilings, walls, baseboards, and doors—plus bonding primer and 2 coats on interior metal frames and vents.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy/70">Typical: $3,400 – $4,800 + HST</span>
+              <button type="button" onclick="selectEstimatorService('painting')" class="font-display font-bold text-gold-dark hover:text-navy">Estimate →</button>
+            </div>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="bg-white rounded-2xl p-6 border border-softslate shadow-card flex flex-col justify-between hover:border-gold transition-colors">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-sm">04</div>
+              <h3 class="text-lg font-bold text-navy">Kitchen Remodels</h3>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Cabinetry installation, stone or laminate countertops, tile backsplashes, lighting/fixture updates, and durable washable wall and trim finishes built for daily family traffic.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy/70">Typical: $18,000 – $42,000 + HST</span>
+              <button type="button" onclick="selectEstimatorService('kitchen')" class="font-display font-bold text-gold-dark hover:text-navy">Estimate →</button>
+            </div>
+          </article>
+
+          <!-- Service 5 -->
+          <article class="bg-white rounded-2xl p-6 border border-softslate shadow-card flex flex-col justify-between hover:border-gold transition-colors">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-sm">05</div>
+              <h3 class="text-lg font-bold text-navy">Basement Remodels</h3>
+              <p class="text-sm text-navy/75 leading-relaxed">
+                Framing, insulation and moisture barriers, drywall taping and finishing, rec-room layouts, flooring, baseboards, and multi-coat interior painting across London basements.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy/70">Typical: $22,000 – $48,000 + HST</span>
+              <button type="button" onclick="selectEstimatorService('basement')" class="font-display font-bold text-gold-dark hover:text-navy">Estimate →</button>
+            </div>
+          </article>
+
+          <!-- Service 6 -->
+          <article class="bg-navy text-warmwhite rounded-2xl p-6 border border-gold/40 shadow-card flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center font-display font-bold text-sm">06</div>
+              <h3 class="text-lg font-bold text-gold">Rental &amp; Turnover Packages</h3>
+              <p class="text-sm text-warmwhite/85 leading-relaxed">
+                Fast, reliable coordination between tenant move-outs and new leases—combining 2-coat apartment painting (including steel door frames), tub surround refreshes, and repair work.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-warmwhite/15 flex items-center justify-between text-xs">
+              <span class="font-semibold text-gold-light">London &amp; SW Ontario</span>
+              <a href="#quote" class="font-display font-bold text-gold hover:underline">Get Quote →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT GALLERY + BEFORE & AFTER SLIDER -->
+    <section id="gallery" class="py-16 lg:py-24 bg-softslate">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs font-display font-bold tracking-[0.2em] text-gold-dark mb-2">Portfolio Showcase</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">
+              Project Gallery &amp; Before / After
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-navy/75 max-w-2xl">
+              Filter completed scopes and drag the comparison handle to inspect before-and-after transformations.
+            </p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div id="galleryFilters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-navy text-warmwhite transition-colors">
+              All Projects
+            </button>
+            <button type="button" data-filter="bathrooms" class="filter-btn px-4 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-white text-navy hover:bg-navy/10 transition-colors">
+              Bathrooms &amp; Tubs
+            </button>
+            <button type="button" data-filter="painting" class="filter-btn px-4 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-white text-navy hover:bg-navy/10 transition-colors">
+              Apartment Painting
+            </button>
+            <button type="button" data-filter="kitchens-basements" class="filter-btn px-4 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-white text-navy hover:bg-navy/10 transition-colors">
+              Kitchens &amp; Basements
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Before & After Comparison Feature Card -->
+        <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-elevated border border-navy/10 mb-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-display font-bold tracking-widest text-gold-dark">Interactive Comparison</span>
+              <h3 id="baProjectTitle" class="text-lg sm:text-xl font-bold text-navy mt-0.5">
+                Full-Gut Bathroom &amp; Waterproofed Tile Shower — Wortley Village, London
+              </h3>
+            </div>
+            <p id="baProjectCaption" class="text-xs sm:text-sm text-navy/70">
+              Drag slider left or right to compare pre-demo condition vs. finished remodel.
+            </p>
+          </div>
+
+          <!-- Before & After Visual Stage -->
+          <div id="baContainer" class="ba-container w-full h-72 sm:h-96 rounded-xl border border-navy/15">
+            <!-- AFTER Layer (Full Width Underneath) -->
+            <div class="ba-after-layer">
+              <svg class="ba-stage-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="960" height="440" fill="#F9F8F6" />
+                <rect x="60" y="55" width="430" height="295" rx="8" fill="#EAECEF" stroke="#0F2342" stroke-width="2" />
+                <g stroke="#C5A059" stroke-width="1" opacity="0.55">
+                  <line x1="60" y1="114" x2="490" y2="114" />
+                  <line x1="60" y1="173" x2="490" y2="173" />
+                  <line x1="60" y1="232" x2="490" y2="232" />
+                  <line x1="60" y1="291" x2="490" y2="291" />
+                  <line x1="167" y1="55" x2="167" y2="350" />
+                  <line x1="275" y1="55" x2="275" y2="350" />
+                  <line x1="382" y1="55" x2="382" y2="350" />
+                </g>
+                <rect x="215" y="128" width="120" height="90" rx="4" fill="#0F2342" stroke="#C5A059" stroke-width="2.5" />
+                <line x1="215" y1="173" x2="335" y2="173" stroke="#C5A059" stroke-width="1.5" />
+                <rect x="545" y="235" width="350" height="115" rx="6" fill="#0F2342" />
+                <rect x="535" y="220" width="370" height="18" rx="4" fill="#EAECEF" stroke="#C5A059" stroke-width="2" />
+                <rect x="620" y="70" width="200" height="125" rx="6" fill="#FFFFFF" stroke="#C5A059" stroke-width="2.5" />
+                <line x1="590" y1="275" x2="670" y2="275" stroke="#C5A059" stroke-width="3" stroke-linecap="round" />
+                <line x1="770" y1="275" x2="850" y2="275" stroke="#C5A059" stroke-width="3" stroke-linecap="round" />
+                <rect x="0" y="350" width="960" height="90" fill="#09162B" />
+                <text x="920" y="42" text-anchor="end" fill="#0F2342" font-family="Montserrat, sans-serif" font-weight="800" font-size="16">AFTER • FINISHED</text>
+              </svg>
+            </div>
+
+            <!-- BEFORE Layer (Clipped by width %) -->
+            <div id="baBeforeLayer" class="ba-before-layer">
+              <svg class="ba-stage-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="960" height="440" fill="#D5D8DC" />
+                <rect x="60" y="55" width="430" height="295" rx="6" fill="#BFC5CD" stroke="#64748B" stroke-width="2" stroke-dasharray="8 6" />
+                <path d="M120 90 L195 150 L165 210 L245 275" stroke="#475569" stroke-width="2.5" fill="none" />
+                <path d="M350 80 L310 155 L385 220" stroke="#475569" stroke-width="2" fill="none" />
+                <rect x="545" y="245" width="350" height="105" rx="4" fill="#94A3B8" />
+                <rect x="635" y="85" width="170" height="110" rx="2" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5" />
+                <rect x="0" y="350" width="960" height="90" fill="#78828E" />
+                <text x="24" y="42" fill="#334155" font-family="Montserrat, sans-serif" font-weight="800" font-size="16">BEFORE • PRE-REMODEL</text>
+              </svg>
+            </div>
+
+            <!-- Center Drag Handle -->
+            <div id="baHandle" class="ba-handle" aria-label="Drag to compare before and after">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Accessible Slider Input Fallback -->
+          <div class="mt-4 flex items-center gap-4">
+            <span class="text-xs font-display font-semibold text-navy/70">Before</span>
+            <input id="baRange" type="range" min="5" max="95" value="50" class="gold-slider w-full" aria-label="Before and after comparison percentage" />
+            <span class="text-xs font-display font-semibold text-navy/70">After</span>
+          </div>
+        </div>
+
+        <!-- Filterable Project Cards Grid -->
+        <div id="projectCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="bathrooms">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-display font-bold">
+                <span class="text-gold-dark">Bathrooms &amp; Tubs</span>
+                <span class="text-navy/60">London, ON</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy">Full-Gut 3-Piece Bathroom Remodel</h3>
+              <p class="text-sm text-navy/75">
+                Full demolition to studs, Schluter waterproofing, porcelain floor and shower tile, vanity with quartz top, and new fixtures.
+              </p>
+            </div>
+            <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy">2–3 Weeks</span>
+              <button type="button" onclick="loadGalleryIntoComparison('Full-Gut 3-Piece Bathroom Remodel — London, ON', 'Complete tear-out to studs with full waterproofing, porcelain tile, and quartz vanity.')" class="font-display font-bold text-navy hover:text-gold-dark">
+                Inspect in Slider ↑
+              </button>
+            </div>
+          </div>
+
+          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="bathrooms">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-display font-bold">
+                <span class="text-gold-dark">Bathrooms &amp; Tubs</span>
+                <span class="text-navy/60">Byron, London</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy">Alcove Tub &amp; Surround Replacement</h3>
+              <p class="text-sm text-navy/75">
+                Removed old tub and cracked surround, updated shower valve and drain, set new alcove tub, and installed grout-free surround panels.
+              </p>
+            </div>
+            <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy">2–4 Days</span>
+              <button type="button" onclick="loadGalleryIntoComparison('Alcove Tub & Surround Replacement — Byron, London', 'New alcove tub, updated plumbing valve, and clean wall surround with mildew-resistant sealing.')" class="font-display font-bold text-navy hover:text-gold-dark">
+                Inspect in Slider ↑
+              </button>
+            </div>
+          </div>
+
+          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="painting">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-display font-bold">
+                <span class="text-gold-dark">Apartment Painting</span>
+                <span class="text-navy/60">Central London</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy">2-Bedroom Apartment Full 2-Coat Repaint</h3>
+              <p class="text-sm text-navy/75">
+                Floor/fixture protection, patching and caulking, 2 coats on ceilings, walls, baseboards, and doors—plus bonding primer and 2 coats on steel door frames and vents.
+              </p>
+            </div>
+            <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy">3–5 Days</span>
+              <button type="button" onclick="loadGalleryIntoComparison('2-Bedroom Apartment 2-Coat Repaint — Central London', 'Two full coats across ceilings, walls, baseboards, doors, and bonded interior metal surfaces.')" class="font-display font-bold text-navy hover:text-gold-dark">
+                Inspect in Slider ↑
+              </button>
+            </div>
+          </div>
+
+          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="kitchens-basements">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-display font-bold">
+                <span class="text-gold-dark">Kitchens &amp; Basements</span>
+                <span class="text-navy/60">Old North, London</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy">Kitchen Refresh &amp; Tile Backsplash</h3>
+              <p class="text-sm text-navy/75">
+                Cabinet alignment, countertop installation, precision tile backsplash, trim finishing, and washable 2-coat wall and ceiling paint.
+              </p>
+            </div>
+            <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy">1–3 Weeks</span>
+              <button type="button" onclick="loadGalleryIntoComparison('Kitchen Refresh & Tile Backsplash — Old North, London', 'Clean cabinetry alignment, crisp backsplash tile lines, and durable washable finishes.')" class="font-display font-bold text-navy hover:text-gold-dark">
+                Inspect in Slider ↑
+              </button>
+            </div>
+          </div>
+
+          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="kitchens-basements">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-display font-bold">
+                <span class="text-gold-dark">Kitchens &amp; Basements</span>
+                <span class="text-navy/60">South London</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy">Finished Basement Living &amp; Rec Zone</h3>
+              <p class="text-sm text-navy/75">
+                Framing, drywall finishing, flooring, baseboards, doors, and multi-coat interior painting turning an unfinished basement into a bright living space.
+              </p>
+            </div>
+            <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy">3–5 Weeks</span>
+              <button type="button" onclick="loadGalleryIntoComparison('Finished Basement Living Zone — South London', 'Bright, finished basement walls, trim, and flooring with clean architectural lines.')" class="font-display font-bold text-navy hover:text-gold-dark">
+                Inspect in Slider ↑
+              </button>
+            </div>
+          </div>
+
+          <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="painting">
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between text-xs font-display font-bold">
+                <span class="text-gold-dark">Apartment Painting</span>
+                <span class="text-navy/60">London, ON</span>
+              </div>
+              <h3 class="text-lg font-bold text-navy">Metal Door Frames, Vents &amp; Trim Enamel</h3>
+              <p class="text-sm text-navy/75">
+                Degreasing, adhesion bonding primer, and two durable enamel coats on hollow-metal apartment frames, radiator covers, and wood trim.
+              </p>
+            </div>
+            <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
+              <span class="font-semibold text-navy">Included in Repaints</span>
+              <button type="button" onclick="loadGalleryIntoComparison('Metal Door Frames & Trim Enamel — London, ON', 'Degreased and primed metal surfaces finished with two smooth coats of durable enamel.')" class="font-display font-bold text-navy hover:text-gold-dark">
+                Inspect in Slider ↑
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR PROCESS SECTION -->
+    <section id="process" class="py-16 lg:py-24 bg-navy text-warmwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-12">
+          <p class="text-xs font-display font-bold tracking-[0.2em] text-gold mb-2">How We Work</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-warmwhite tracking-tight">
+            Our 4-Step Renovation Process
+          </h2>
+          <p class="mt-3 text-warmwhite/80 text-sm sm:text-base">
+            Simple, structured, and transparent from initial walkthrough to final walkthrough.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-navy-light/70 border border-gold/30 rounded-2xl p-6 space-y-3">
+            <div class="text-gold font-display font-extrabold text-2xl">01</div>
+            <h3 class="text-base font-bold text-warmwhite">Walkthrough &amp; Scope</h3>
+            <p class="text-sm text-warmwhite/80 leading-relaxed">
+              We inspect the space in London or Southwestern Ontario, measure accurately, and discuss your goals, timeline, and material choices.
+            </p>
+          </div>
+
+          <div class="bg-navy-light/70 border border-gold/30 rounded-2xl p-6 space-y-3">
+            <div class="text-gold font-display font-extrabold text-2xl">02</div>
+            <h3 class="text-base font-bold text-warmwhite">Itemized CAD Quote</h3>
+            <p class="text-sm text-warmwhite/80 leading-relaxed">
+              You receive a clear breakdown of labour, materials, 13% Ontario HST, milestone schedule, and written agreement terms.
+            </p>
+          </div>
+
+          <div class="bg-navy-light/70 border border-gold/30 rounded-2xl p-6 space-y-3">
+            <div class="text-gold font-display font-extrabold text-2xl">03</div>
+            <h3 class="text-base font-bold text-warmwhite">Prep, Build &amp; Paint</h3>
+            <p class="text-sm text-warmwhite/80 leading-relaxed">
+              Floors and fixtures are protected first. Any hidden conditions uncovered after demo are reviewed with a written Change Order before proceeding.
+            </p>
+          </div>
+
+          <div class="bg-navy-light/70 border border-gold/30 rounded-2xl p-6 space-y-3">
+            <div class="text-gold font-display font-extrabold text-2xl">04</div>
+            <h3 class="text-base font-bold text-warmwhite">Final Walkthrough</h3>
+            <p class="text-sm text-warmwhite/80 leading-relaxed">
+              We complete site cleanup, review every detail and finish with you on-site, and provide your final invoice.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CAD RENOVATION COST & TIMELINE ESTIMATOR -->
+    <section id="estimator" class="py-16 lg:py-24 bg-warmwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl mb-10">
+          <p class="text-xs font-display font-bold tracking-[0.2em] text-gold-dark mb-2">Interactive Planning Tool</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">
+            CAD Renovation Cost &amp; Timeline Estimator
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-navy/75">
+            Adjust project scope, finish level, and add-ons to preview an estimated CAD range (plus 13% Ontario HST) and timeline, then send directly into your quote request.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Estimator Controls (7 Cols) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-softslate space-y-6">
+            <div>
+              <label for="estProjectType" class="block text-xs font-display font-bold tracking-wider text-navy mb-2">
+                1. Project Type
+              </label>
+              <select id="estProjectType" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm font-medium text-navy focus:outline-none focus:border-gold">
+                <option value="bathroom">Full-Gut Bathroom Remodel (Demo + New Install)</option>
+                <option value="tub">Alcove Tub &amp; Surround Replacement</option>
+                <option value="painting">2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)</option>
+                <option value="kitchen">Kitchen Remodel &amp; Finishes</option>
+                <option value="basement">Basement Finishing / Remodel</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-xs font-display font-bold tracking-wider text-navy mb-2">
+                2. Material &amp; Finish Tier
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tierButtons">
+                <button type="button" data-tier="standard" class="tier-btn py-3 px-4 rounded-xl border text-xs font-display font-bold tracking-wider transition-all border-navy/20 bg-warmwhite text-navy">
+                  Standard / Value
+                </button>
+                <button type="button" data-tier="midrange" class="tier-btn active py-3 px-4 rounded-xl border text-xs font-display font-bold tracking-wider transition-all border-gold bg-navy text-warmwhite">
+                  Mid-Range (Most Popular)
+                </button>
+                <button type="button" data-tier="upgraded" class="tier-btn py-3 px-4 rounded-xl border text-xs font-display font-bold tracking-wider transition-all border-navy/20 bg-warmwhite text-navy">
+                  Custom / Upgraded
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="estSizeFactor" class="text-xs font-display font-bold tracking-wider text-navy">
+                  3. Scale / Scope Intensity
+                </label>
+                <span id="estSizeLabel" class="text-xs font-bold text-gold-dark">Scope Scale (1.00x)</span>
+              </div>
+              <input id="estSizeFactor" type="range" min="80" max="150" step="5" value="100" class="gold-slider w-full" />
+              <div class="flex justify-between text-[11px] text-navy/60 mt-1">
+                <span>Compact (0.80x)</span>
+                <span>Standard (1.00x)</span>
+                <span>Expanded (1.50x)</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-display font-bold tracking-wider text-navy mb-2">
+                4. Optional Scope Add-Ons (CAD)
+              </span>
+              <div class="space-y-2.5 text-sm">
+                <label class="flex items-center justify-between p-3 rounded-xl bg-warmwhite border border-softslate cursor-pointer">
+                  <span class="flex items-center gap-3">
+                    <input id="addonGlassOrTile" type="checkbox" class="est-addon w-4 h-4 accent-navy rounded" data-cost="1400" data-days="2" />
+                    <span class="text-navy font-medium">Glass Enclosure / Feature Tile / Extra Enamel Prep</span>
+                  </span>
+                  <span class="text-xs font-bold text-navy/75">+$1,400</span>
+                </label>
+
+                <label class="flex items-center justify-between p-3 rounded-xl bg-warmwhite border border-softslate cursor-pointer">
+                  <span class="flex items-center gap-3">
+                    <input id="addonPlumbingOrStain" type="checkbox" class="est-addon w-4 h-4 accent-navy rounded" data-cost="1850" data-days="2" />
+                    <span class="text-navy font-medium">Plumbing / Rough-In / Heavy Stain-Block Upgrade</span>
+                  </span>
+                  <span class="text-xs font-bold text-navy/75">+$1,850</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estimator Output Summary Card (5 Cols) -->
+          <div class="lg:col-span-5 bg-navy text-warmwhite rounded-2xl p-6 sm:p-8 shadow-elevated border-t-4 border-gold space-y-6">
+            <div>
+              <p class="text-xs font-display font-bold tracking-widest text-gold">Estimated Range (CAD)</p>
+              <div id="estSubtotalRange" class="text-2xl sm:text-3xl font-extrabold text-warmwhite mt-1 font-display">
+                $14,300 – $22,500
+              </div>
+              <p class="text-xs text-warmwhite/75 mt-1">Subtotal before 13% Ontario HST</p>
+            </div>
+
+            <div class="bg-navy-dark/80 rounded-xl p-4 space-y-2.5 text-sm border border-gold/20">
+              <div class="flex items-center justify-between">
+                <span class="text-warmwhite/75">Ontario HST (13%):</span>
+                <span id="estHstRange" class="font-semibold text-gold-light">$1,859 – $2,925</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-warmwhite/10">
+                <span class="font-semibold text-warmwhite">Total Incl. HST:</span>
+                <span id="estTotalRange" class="font-bold text-gold">$16,159 – $25,425</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-warmwhite/10">
+                <span class="text-warmwhite/75">Estimated Timeline:</span>
+                <span id="estTimeline" class="font-semibold text-warmwhite">2 – 4 Weeks</span>
+              </div>
+            </div>
+
+            <p id="estSummaryNote" class="text-xs text-warmwhite/80 leading-relaxed">
+              Includes full demolition, waterproofing, tile/fixtures, and finishing for a standard bathroom remodel in London, ON. Final pricing confirmed after on-site walkthrough.
+            </p>
+
+            <button
+              id="sendEstimateToQuoteBtn"
+              type="button"
+              class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-light text-navy font-display font-bold text-xs sm:text-sm tracking-wider transition-colors shadow-lg"
+            >
+              Use Estimate in Quote Request →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUEST A QUOTE SECTION -->
+    <section id="quote" class="py-16 lg:py-24 bg-softslate">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-10 shadow-elevated border border-navy/10">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <p class="text-xs font-display font-bold tracking-[0.2em] text-gold-dark mb-2">Start Your Project</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight">
+              Request a Quote
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-navy/75">
+              Submit your project details below or reach Barzan directly at <strong>204-290-2804</strong> or <strong>trilliumcrest@gmail.com</strong>.
+            </p>
+          </div>
+
+          <form id="quoteForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-display font-bold tracking-wider text-navy mb-1.5">
+                  Full Name *
+                </label>
+                <input id="clientName" name="clientName" type="text" required placeholder="Your name" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm text-navy focus:outline-none focus:border-gold" />
+              </div>
+
+              <div>
+                <label for="clientPhone" class="block text-xs font-display font-bold tracking-wider text-navy mb-1.5">
+                  Phone Number *
+                </label>
+                <input id="clientPhone" name="clientPhone" type="tel" required placeholder="(519) 555-0199" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm text-navy focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientEmail" class="block text-xs font-display font-bold tracking-wider text-navy mb-1.5">
+                  Email Address *
+                </label>
+                <input id="clientEmail" name="clientEmail" type="email" required placeholder="you@example.com" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm text-navy focus:outline-none focus:border-gold" />
+              </div>
+
+              <div>
+                <label for="jobLocation" class="block text-xs font-display font-bold tracking-wider text-navy mb-1.5">
+                  London / SW Ontario Area
+                </label>
+                <input id="jobLocation" name="jobLocation" type="text" placeholder="e.g., Wortley Village, Byron, South London" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm text-navy focus:outline-none focus:border-gold" />
+              </div>
+            </div>
+
+            <div>
+              <label for="quoteService" class="block text-xs font-display font-bold tracking-wider text-navy mb-1.5">
+                Service Needed
+              </label>
+              <select id="quoteService" name="quoteService" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm font-medium text-navy focus:outline-none focus:border-gold">
+                <option value="Full-Gut Bathroom Remodel">Full-Gut Bathroom Remodel</option>
+                <option value="Alcove Tub & Surround Replacement">Alcove Tub &amp; Surround Replacement</option>
+                <option value="2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)">2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)</option>
+                <option value="Kitchen Remodel">Kitchen Remodel</option>
+                <option value="Basement Remodel">Basement Remodel</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="quoteDetails" class="block text-xs font-display font-bold tracking-wider text-navy mb-1.5">
+                Project Notes &amp; Pre-Filled Estimate Details
+              </label>
+              <textarea id="quoteDetails" name="quoteDetails" rows="4" placeholder="Share room sizes, target timeline, vacant/occupied status, or finish preferences..." class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm text-navy focus:outline-none focus:border-gold"></textarea>
+            </div>
+
+            <div id="formErrorMsg" class="hidden rounded-xl bg-red-50 border border-red-300 text-red-800 px-4 py-3 text-sm font-medium">
+              Please fill in your name, phone number, and valid email address before submitting.
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-navy hover:bg-navy-light text-warmwhite font-display font-bold text-xs sm:text-sm tracking-wider transition-colors shadow-lg">
+              Generate Quote Summary
+            </button>
+          </form>
+
+          <!-- Confirmation Summary Box (Shown after submission) -->
+          <div id="quoteConfirmation" class="hidden mt-6 rounded-2xl bg-warmwhite border-2 border-gold p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-navy">Quote Request Summary Ready</h3>
+              <span class="px-3 py-1 rounded-full bg-navy text-gold text-xs font-display font-bold">Drafted</span>
+            </div>
+            <p class="text-sm text-navy/80">
+              Copy this summary or open your email app to send directly to <strong>Trillium Crest Renovations</strong> (Barzan • 204-290-2804 • trilliumcrest@gmail.com):
+            </p>
+            <pre id="confirmationSummaryText" class="whitespace-pre-wrap bg-white p-4 rounded-xl border border-softslate text-xs sm:text-sm text-navy font-sans leading-relaxed"></pre>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a id="emailSummaryLink" href="mailto:trilliumcrest@gmail.com" class="px-4 py-2.5 rounded-xl bg-navy hover:bg-navy-light text-warmwhite font-display font-bold text-xs tracking-wider transition-colors">
+                Email to Barzan
+              </a>
+              <button id="copySummaryBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-navy font-display font-bold text-xs tracking-wider transition-colors">
+                Copy Summary
+              </button>
+              <button id="editQuoteBtn" type="button" class="px-4 py-2.5 rounded-xl bg-softslate hover:bg-navy/10 text-navy font-display font-semibold text-xs tracking-wider transition-colors">
+                Edit Details
+              </button>
+            </div>
+            <p id="copyFeedback" class="text-xs font-semibold text-gold-dark hidden">Summary copied to clipboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-dark text-warmwhite border-t border-gold/30 py-12 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="font-display font-bold text-base tracking-wider text-warmwhite">
+          Trillium Crest <span class="text-gold">Renovations</span>
+        </div>
+        <p class="text-warmwhite/75 leading-relaxed">
+          Clean craftsmanship, transparent CAD pricing, and reliable timelines across London and Southwestern Ontario.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="font-display font-bold text-xs tracking-widest text-gold mb-2">Contact Barzan</div>
+        <p class="text-warmwhite/85">Phone: <a href="tel:2042902804" class="hover:text-gold">204-290-2804</a></p>
+        <p class="text-warmwhite/85">Email: <a href="mailto:trilliumcrest@gmail.com" class="hover:text-gold">trilliumcrest@gmail.com</a></p>
+        <p class="text-warmwhite/85">Web: trilliumcrest.ca</p>
+      </div>
+
+      <div class="space-y-2">
+        <div class="font-display font-bold text-xs tracking-widest text-gold mb-2">Quick Navigation</div>
+        <div class="flex flex-col space-y-1.5 text-warmwhite/80">
+          <a href="#services" class="hover:text-gold">Services</a>
+          <a href="#gallery" class="hover:text-gold">Project Gallery</a>
+          <a href="#estimator" class="hover:text-gold">CAD Estimator</a>
+          <a href="#quote" class="hover:text-gold">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-warmwhite/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-warmwhite/60">
+      <span>© <span id="currentYear"></span> Trillium Crest Renovations. London, Ontario.</span>
+      <span>trilliumcrest.ca • 204-290-2804</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile navigation menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuIconOpen.classList.toggle('hidden', !isOpen);
+      menuIconClose.classList.toggle('hidden', isOpen);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Project Gallery category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-navy', 'text-warmwhite', 'active');
+          b.classList.add('bg-white', 'text-navy');
+        });
+        btn.classList.remove('bg-white', 'text-navy');
+        btn.classList.add('bg-navy', 'text-warmwhite', 'active');
+
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const shouldShow = filter === 'all' || category === filter;
+          card.classList.toggle('hidden', !shouldShow);
+        });
+      });
+    });
+
+    // Interactive Before & After comparison slider
+    const baContainer = document.getElementById('baContainer');
+    const baBeforeLayer = document.getElementById('baBeforeLayer');
+    const baHandle = document.getElementById('baHandle');
+    const baRange = document.getElementById('baRange');
+    let isDraggingBA = false;
+
+    function syncBeforeSvgWidth() {
+      if (!baContainer) return;
+      baContainer.style.setProperty('--ba-container-width', `${baContainer.clientWidth}px`);
+    }
+
+    function setSliderPosition(percent) {
+      const clamped = Math.max(5, Math.min(95, Number(percent) || 50));
+      syncBeforeSvgWidth();
+      baBeforeLayer.style.width = `${clamped}%`;
+      baHandle.style.left = `${clamped}%`;
+      baRange.value = clamped;
+    }
+
+    function updateSliderFromClientX(clientX) {
+      const rect = baContainer.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSliderPosition(pct);
+    }
+
+    baHandle.addEventListener('mousedown', () => { isDraggingBA = true; });
+    baContainer.addEventListener('mousedown', (e) => {
+      isDraggingBA = true;
+      updateSliderFromClientX(e.clientX);
+    });
+    window.addEventListener('mouseup', () => { isDraggingBA = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDraggingBA) return;
+      updateSliderFromClientX(e.clientX);
+    });
+
+    baContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length > 0) {
+        isDraggingBA = true;
+        updateSliderFromClientX(e.touches[0].clientX);
+      }
+    }, { passive: true });
+    window.addEventListener('touchend', () => { isDraggingBA = false; });
+    window.addEventListener('touchmove', (e) => {
+      if (!isDraggingBA || e.touches.length === 0) return;
+      updateSliderFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+
+    baRange.addEventListener('input', (e) => {
+      setSliderPosition(e.target.value);
+    });
+
+    window.addEventListener('resize', () => {
+      setSliderPosition(baRange.value);
+    });
+
+    function loadGalleryIntoComparison(title, caption) {
+      document.getElementById('baProjectTitle').textContent = title;
+      document.getElementById('baProjectCaption').textContent = caption;
+      setSliderPosition(50);
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // CAD Renovation Cost & Timeline Estimator engine
+    const estimatorCatalog = {
+      bathroom: {
+        name: 'Full-Gut Bathroom Remodel',
+        baseLow: 14300,
+        baseHigh: 22500,
+        daysLow: 10,
+        daysHigh: 18,
+        note: 'Includes full demolition, waterproofing, tile/fixtures, and finishing for a standard bathroom remodel in London, ON.'
+      },
+      tub: {
+        name: 'Alcove Tub & Surround Replacement',
+        baseLow: 3500,
+        baseHigh: 9200,
+        daysLow: 2,
+        daysHigh: 5,
+        note: 'Includes tear-out, plumbing valve/drain update, alcove tub or surround installation, and mildew-resistant sealing.'
+      },
+      painting: {
+        name: '2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)',
+        baseLow: 3400,
+        baseHigh: 4800,
+        daysLow: 3,
+        daysHigh: 5,
+        note: 'Includes prep, materials, and 2 coats on ceilings, walls, baseboards, doors, and bonded interior metal frames/vents.'
+      },
+      kitchen: {
+        name: 'Kitchen Remodel',
+        baseLow: 18000,
+        baseHigh: 42000,
+        daysLow: 14,
+        daysHigh: 28,
+        note: 'Includes cabinet installation, countertop/backsplash scope, fixture updates, and interior trim/wall finishes.'
+      },
+      basement: {
+        name: 'Basement Remodel',
+        baseLow: 22000,
+        baseHigh: 48000,
+        daysLow: 18,
+        daysHigh: 35,
+        note: 'Includes framing, moisture/drywall prep, flooring, trim, doors, and multi-coat interior painting.'
+      }
+    };
+
+    const tierMultipliers = {
+      standard: 0.88,
+      midrange: 1.0,
+      upgraded: 1.25
+    };
+
+    let selectedTier = 'midrange';
+    let latestEstimateText = '';
+    let latestServiceName = estimatorCatalog.bathroom.name;
+
+    const estProjectType = document.getElementById('estProjectType');
+    const estSizeFactor = document.getElementById('estSizeFactor');
+    const estSizeLabel = document.getElementById('estSizeLabel');
+    const tierButtons = document.querySelectorAll('.tier-btn');
+    const addonCheckboxes = document.querySelectorAll('.est-addon');
+
+    function formatCad(amount) {
+      return '$' + Math.round(amount).toLocaleString('en-CA');
+    }
+
+    function formatDays(low, high) {
+      if (high <= 7) {
+        return `${Math.max(1, Math.round(low))} – ${Math.max(2, Math.round(high))} Days`;
+      }
+      const wLow = Math.max(1, Math.round(low / 5));
+      const wHigh = Math.max(wLow + 1, Math.round(high / 5));
+      return `${wLow} – ${wHigh} Weeks`;
+    }
+
+    function recalculateEstimate() {
+      const key = estProjectType.value;
+      const spec = estimatorCatalog[key] || estimatorCatalog.bathroom;
+      latestServiceName = spec.name;
+
+      const scale = Number(estSizeFactor.value || 100) / 100;
+      estSizeLabel.textContent = `Scope Scale (${scale.toFixed(2)}x)`;
+
+      const tierMult = tierMultipliers[selectedTier] || 1.0;
+
+      let addonCost = 0;
+      let addonDays = 0;
+      addonCheckboxes.forEach((box) => {
+        if (box.checked) {
+          addonCost += Number(box.getAttribute('data-cost') || 0);
+          addonDays += Number(box.getAttribute('data-days') || 0);
+        }
+      });
+
+      const lowSub = spec.baseLow * scale * tierMult + addonCost;
+      const highSub = spec.baseHigh * scale * tierMult + addonCost;
+
+      const lowHst = lowSub * 0.13;
+      const highHst = highSub * 0.13;
+
+      const lowTotal = lowSub + lowHst;
+      const highTotal = highSub + highHst;
+
+      const lowDays = spec.daysLow * scale + addonDays;
+      const highDays = spec.daysHigh * scale + addonDays;
+
+      const subText = `${formatCad(lowSub)} – ${formatCad(highSub)}`;
+      const hstText = `${formatCad(lowHst)} – ${formatCad(highHst)}`;
+      const totalText = `${formatCad(lowTotal)} – ${formatCad(highTotal)}`;
+      const timelineText = formatDays(lowDays, highDays);
+
+      document.getElementById('estSubtotalRange').textContent = subText;
+      document.getElementById('estHstRange').textContent = hstText;
+      document.getElementById('estTotalRange').textContent = totalText;
+      document.getElementById('estTimeline').textContent = timelineText;
+      document.getElementById('estSummaryNote').textContent = spec.note;
+
+      latestEstimateText = `${spec.name} (${selectedTier.toUpperCase()} tier, ${scale.toFixed(2)}x scale) — Est. Subtotal: ${subText} CAD + 13% HST (${hstText}) = ${totalText} CAD incl. HST | Timeline: ${timelineText}.`;
+    }
+
+    tierButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedTier = btn.getAttribute('data-tier') || 'midrange';
+        tierButtons.forEach((b) => {
+          b.classList.remove('border-gold', 'bg-navy', 'text-warmwhite', 'active');
+          b.classList.add('border-navy/20', 'bg-warmwhite', 'text-navy');
+        });
+        btn.classList.remove('border-navy/20', 'bg-warmwhite', 'text-navy');
+        btn.classList.add('border-gold', 'bg-navy', 'text-warmwhite', 'active');
+        recalculateEstimate();
+      });
+    });
+
+    estProjectType.addEventListener('change', recalculateEstimate);
+    estSizeFactor.addEventListener('input', recalculateEstimate);
+    addonCheckboxes.forEach((box) => box.addEventListener('change', recalculateEstimate));
+
+    function selectEstimatorService(serviceKey) {
+      if (estimatorCatalog[serviceKey]) {
+        estProjectType.value = serviceKey;
+        recalculateEstimate();
+      }
+      document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('sendEstimateToQuoteBtn').addEventListener('click', () => {
+      recalculateEstimate();
+      const quoteServiceSelect = document.getElementById('quoteService');
+      const matchingOption = Array.from(quoteServiceSelect.options).find((opt) =>
+        latestServiceName.toLowerCase().includes(opt.value.toLowerCase().split(' ')[0])
+      );
+      if (matchingOption) {
+        quoteServiceSelect.value = matchingOption.value;
+      }
+
+      const detailsField = document.getElementById('quoteDetails');
+      const existing = detailsField.value.trim();
+      detailsField.value = existing
+        ? `${latestEstimateText}\n\nAdditional Notes: ${existing}`
+        : latestEstimateText;
+
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Quote form validation and summary generation
+    const quoteForm = document.getElementById('quoteForm');
+    const quoteConfirmation = document.getElementById('quoteConfirmation');
+    const confirmationSummaryText = document.getElementById('confirmationSummaryText');
+    const emailSummaryLink = document.getElementById('emailSummaryLink');
+    const formErrorMsg = document.getElementById('formErrorMsg');
+    const copyFeedback = document.getElementById('copyFeedback');
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      copyFeedback.classList.add('hidden');
+
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const location = document.getElementById('jobLocation').value.trim() || 'London / SW Ontario';
+      const service = document.getElementById('quoteService').value;
+      const notes = document.getElementById('quoteDetails').value.trim() || 'Standard walkthrough requested.';
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !phone || !emailValid) {
+        formErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      formErrorMsg.classList.add('hidden');
+
+      const summary = [
+        'Contractor: Trillium Crest Renovations (Barzan)',
+        'Contact: 204-290-2804 | trilliumcrest@gmail.com | trilliumcrest.ca',
+        `Client Name: ${name}`,
+        `Client Phone: ${phone}`,
+        `Client Email: ${email}`,
+        `Area / Location: ${location}`,
+        `Service Selected: ${service}`,
+        `Details & Estimate: ${notes}`
+      ].join('\n');
+
+      confirmationSummaryText.textContent = summary;
+      const subject = encodeURIComponent(`Quote Request: ${service} — ${name}`);
+      const body = encodeURIComponent(summary);
+      emailSummaryLink.href = `mailto:trilliumcrest@gmail.com?subject=${subject}&body=${body}`;
+
+      quoteForm.classList.add('hidden');
+      quoteConfirmation.classList.remove('hidden');
+    });
+
+    document.getElementById('editQuoteBtn').addEventListener('click', () => {
+      quoteConfirmation.classList.add('hidden');
+      quoteForm.classList.remove('hidden');
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = confirmationSummaryText.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          copyFeedback.classList.remove('hidden');
+        }).catch(() => {
+          fallbackCopyText(text);
+        });
+      } else {
+        fallbackCopyText(text);
+      }
+    });
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        copyFeedback.classList.remove('hidden');
+      } catch (err) {
+        copyFeedback.textContent = 'Select and copy the summary box above.';
+        copyFeedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    syncBeforeSvgWidth();
+    recalculateEstimate();
+  </script>
+</body>
+</html>
