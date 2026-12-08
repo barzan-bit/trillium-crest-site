@@ -244,7 +244,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-warmwhite/85 leading-relaxed max-w-2xl">
-            Trillium Crest Renovations is a London, Ontario-based residential renovation and interior finishing company dedicated to clean craftsmanship, transparent pricing, and reliable timelines. Founded by Barzan, we specialize in full-gut bathroom remodels, alcove tub and surround replacements, kitchen and basement upgrades, and precision multi-coat interior painting for homeowners, landlords, and property managers across London and Southwestern Ontario.
+            Trillium Crest Renovations is a London, Ontario-based residential renovation and interior finishing company dedicated to clean craftsmanship, transparent pricing, and reliable timelines. Founded by Barzan, we specialize in full-gut bathroom remodels, alcove tub and surround replacements, kitchen and basement upgrades, and precision painting for homeowners, landlords, and property managers across London and Southwestern Ontario.
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -360,11 +360,11 @@
           <article class="bg-white rounded-2xl p-6 border border-softslate shadow-card flex flex-col justify-between hover:border-gold transition-colors">
             <div class="space-y-3">
               <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center font-display font-bold text-sm">03</div>
-              <h3 class="text-lg font-bold text-navy">2-Bedroom Apartment 2-Coat Repaints</h3>
+              <h3 class="text-lg font-bold text-navy">Painting</h3>
               <p class="text-sm text-navy/75 leading-relaxed">
-                Full turnover and refresh painting for 2-bedroom apartments (~850–1,000 sq. ft.) with 2 coats on ceilings, walls, baseboards, and doors—plus bonding primer and 2 coats on interior metal frames and vents.
+                Interior and turnover painting for homes, apartments, and rental units—including surface prep, patching and caulking, multi-coat finishes on walls, ceilings, trim, and doors, and bonding primer with enamel on metal surfaces.
               </p>
-              <p class="text-xs text-navy/65">Includes patching, caulking, floor masking &amp; full paint materials; heavy drywall rebuilds quoted separately.</p>
+              <p class="text-xs text-navy/65">Includes floor masking, prep &amp; paint materials; heavy drywall rebuilds quoted separately.</p>
             </div>
             <div class="mt-6 pt-4 border-t border-softslate flex items-center justify-between text-xs">
               <span class="font-semibold text-navy/70">Typical: $3,400 – $4,800 + HST</span>
@@ -407,7 +407,7 @@
               <div class="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center font-display font-bold text-sm">06</div>
               <h3 class="text-lg font-bold text-gold">Rental &amp; Turnover Packages</h3>
               <p class="text-sm text-warmwhite/85 leading-relaxed">
-                Fast, reliable coordination between tenant move-outs and new leases—combining 2-coat apartment painting (including steel door frames), tub surround refreshes, and repair work.
+                Fast, reliable coordination between tenant move-outs and new leases—combining interior painting (including steel door frames), tub surround refreshes, and repair work.
               </p>
               <p class="text-xs text-warmwhite/70">Built for landlords &amp; property managers needing clear schedules and unit-ready handover.</p>
             </div>
@@ -420,7 +420,7 @@
       </div>
     </section>
 
-    <!-- PROJECT GALLERY + BEFORE & AFTER SLIDER -->
+    <!-- PROJECT GALLERY + BEFORE & AFTER SLIDER & PHOTO EXAMPLES -->
     <section id="gallery" class="py-16 lg:py-24 bg-softslate">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -430,7 +430,7 @@
               Project Gallery &amp; Before / After
             </h2>
             <p class="mt-2 text-sm sm:text-base text-navy/75 max-w-2xl">
-              Filter completed scopes and drag the comparison handle to inspect before-and-after transformations.
+              Filter completed scopes, pick a before-and-after photo set below, and drag the comparison handle.
             </p>
           </div>
 
@@ -442,7 +442,7 @@
               Bathrooms &amp; Tubs
             </button>
             <button type="button" data-filter="painting" class="filter-btn px-4 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-white text-navy hover:bg-navy/10 transition-colors">
-              Apartment Painting
+              Painting
             </button>
             <button type="button" data-filter="kitchens-basements" class="filter-btn px-4 py-2.5 rounded-xl font-display text-xs font-bold tracking-wider bg-white text-navy hover:bg-navy/10 transition-colors">
               Kitchens &amp; Basements
@@ -450,7 +450,8 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-elevated border border-navy/10 mb-10">
+        <!-- Interactive Before & After Comparison Feature Card -->
+        <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-elevated border border-navy/10 mb-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
               <span class="text-xs font-display font-bold tracking-widest text-gold-dark">Interactive Comparison</span>
@@ -465,7 +466,15 @@
 
           <div id="baContainer" class="ba-container w-full h-72 sm:h-96 rounded-xl border border-navy/15">
             <div class="ba-after-layer">
-              <svg class="ba-stage-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <img
+                id="baAfterImg"
+                src="images/bath-after.jpg"
+                alt="After renovation finish"
+                class="hidden w-full h-full object-cover"
+                onload="handleBaPhotoLoad('after')"
+                onerror="handleBaPhotoError('after')"
+              />
+              <svg id="baAfterFallback" class="ba-stage-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
                 <rect width="960" height="440" fill="#F9F8F6" />
                 <rect x="60" y="55" width="430" height="295" rx="8" fill="#EAECEF" stroke="#0F2342" stroke-width="2" />
                 <g stroke="#C5A059" stroke-width="1" opacity="0.55">
@@ -490,7 +499,15 @@
             </div>
 
             <div id="baBeforeLayer" class="ba-before-layer">
-              <svg class="ba-stage-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <img
+                id="baBeforeImg"
+                src="images/bath-before.jpg"
+                alt="Before renovation condition"
+                class="hidden h-full object-cover max-w-none"
+                onload="handleBaPhotoLoad('before')"
+                onerror="handleBaPhotoError('before')"
+              />
+              <svg id="baBeforeFallback" class="ba-stage-svg" viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
                 <rect width="960" height="440" fill="#D5D8DC" />
                 <rect x="60" y="55" width="430" height="295" rx="6" fill="#BFC5CD" stroke="#64748B" stroke-width="2" stroke-dasharray="8 6" />
                 <path d="M120 90 L195 150 L165 210 L245 275" stroke="#475569" stroke-width="2.5" fill="none" />
@@ -516,6 +533,74 @@
           </div>
         </div>
 
+        <!-- Before & After Photo Set Strip -->
+        <div class="mb-10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-navy">Before &amp; After Photo Sets</h3>
+            <span class="text-xs text-navy/70">Upload photos to <code class="font-mono bg-white px-1.5 py-0.5 rounded">images/</code> in GitHub to display real photos automatically.</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-4 border border-softslate shadow-card space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative h-28 rounded-xl bg-softslate border border-navy/10 overflow-hidden flex items-center justify-center text-center p-2">
+                  <img src="images/bath-before.jpg" alt="Bathroom before renovation" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+                  <div class="text-xs"><div class="font-display font-bold text-navy">Before</div><div class="text-[11px] text-navy/60">images/bath-before.jpg</div></div>
+                </div>
+                <div class="relative h-28 rounded-xl bg-navy text-warmwhite border border-gold/40 overflow-hidden flex items-center justify-center text-center p-2">
+                  <img src="images/bath-after.jpg" alt="Bathroom after renovation" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+                  <div class="text-xs"><div class="font-display font-bold text-gold">After</div><div class="text-[11px] text-warmwhite/75">images/bath-after.jpg</div></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-navy">Bathroom &amp; Tile Scope</span>
+                <button type="button" onclick="loadPhotoComparison('Full-Gut Bathroom & Waterproofed Tile Shower — London, ON', 'Compare pre-remodel bathroom condition with finished tile and fixtures.', 'images/bath-before.jpg', 'images/bath-after.jpg')" class="text-xs font-display font-bold text-gold-dark hover:text-navy">
+                  Load in Slider ↑
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-softslate shadow-card space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative h-28 rounded-xl bg-softslate border border-navy/10 overflow-hidden flex items-center justify-center text-center p-2">
+                  <img src="images/painting-before.jpg" alt="Interior painting before prep" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+                  <div class="text-xs"><div class="font-display font-bold text-navy">Before</div><div class="text-[11px] text-navy/60">images/painting-before.jpg</div></div>
+                </div>
+                <div class="relative h-28 rounded-xl bg-navy text-warmwhite border border-gold/40 overflow-hidden flex items-center justify-center text-center p-2">
+                  <img src="images/painting-after.jpg" alt="Interior painting after finish" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+                  <div class="text-xs"><div class="font-display font-bold text-gold">After</div><div class="text-[11px] text-warmwhite/75">images/painting-after.jpg</div></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-navy">Interior &amp; Trim Painting</span>
+                <button type="button" onclick="loadPhotoComparison('Interior Walls, Trim & Metal Painting — London, ON', 'Compare pre-prep surfaces with clean multi-coat interior painting.', 'images/painting-before.jpg', 'images/painting-after.jpg')" class="text-xs font-display font-bold text-gold-dark hover:text-navy">
+                  Load in Slider ↑
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-softslate shadow-card space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative h-28 rounded-xl bg-softslate border border-navy/10 overflow-hidden flex items-center justify-center text-center p-2">
+                  <img src="images/kitchen-before.jpg" alt="Kitchen before remodel" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+                  <div class="text-xs"><div class="font-display font-bold text-navy">Before</div><div class="text-[11px] text-navy/60">images/kitchen-before.jpg</div></div>
+                </div>
+                <div class="relative h-28 rounded-xl bg-navy text-warmwhite border border-gold/40 overflow-hidden flex items-center justify-center text-center p-2">
+                  <img src="images/kitchen-after.jpg" alt="Kitchen after remodel" class="hidden w-full h-full object-cover" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');" onerror="this.remove();" />
+                  <div class="text-xs"><div class="font-display font-bold text-gold">After</div><div class="text-[11px] text-warmwhite/75">images/kitchen-after.jpg</div></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-navy">Kitchen &amp; Backsplash</span>
+                <button type="button" onclick="loadPhotoComparison('Kitchen Cabinetry & Backsplash — London, ON', 'Compare pre-remodel layout with updated cabinetry, tile, and finishes.', 'images/kitchen-before.jpg', 'images/kitchen-after.jpg')" class="text-xs font-display font-bold text-gold-dark hover:text-navy">
+                  Load in Slider ↑
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filterable Project Cards Grid -->
         <div id="projectCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="bathrooms">
             <div class="p-6 space-y-3">
@@ -530,7 +615,7 @@
             </div>
             <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
               <span class="font-semibold text-navy">2–3 Weeks</span>
-              <button type="button" onclick="loadGalleryIntoComparison('Full-Gut 3-Piece Bathroom Remodel — London, ON', 'Complete tear-out to studs with full waterproofing, porcelain tile, and quartz vanity.')" class="font-display font-bold text-navy hover:text-gold-dark">
+              <button type="button" onclick="loadPhotoComparison('Full-Gut 3-Piece Bathroom Remodel — London, ON', 'Complete tear-out to studs with full waterproofing, porcelain tile, and quartz vanity.', 'images/bath-before.jpg', 'images/bath-after.jpg')" class="font-display font-bold text-navy hover:text-gold-dark">
                 Inspect in Slider ↑
               </button>
             </div>
@@ -549,7 +634,7 @@
             </div>
             <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
               <span class="font-semibold text-navy">2–4 Days</span>
-              <button type="button" onclick="loadGalleryIntoComparison('Alcove Tub & Surround Replacement — Byron, London', 'New alcove tub, updated plumbing valve, and clean wall surround with mildew-resistant sealing.')" class="font-display font-bold text-navy hover:text-gold-dark">
+              <button type="button" onclick="loadPhotoComparison('Alcove Tub & Surround Replacement — Byron, London', 'New alcove tub, updated plumbing valve, and clean wall surround with mildew-resistant sealing.', 'images/bath-before.jpg', 'images/bath-after.jpg')" class="font-display font-bold text-navy hover:text-gold-dark">
                 Inspect in Slider ↑
               </button>
             </div>
@@ -558,17 +643,17 @@
           <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="painting">
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between text-xs font-display font-bold">
-                <span class="text-gold-dark">Apartment Painting</span>
+                <span class="text-gold-dark">Painting</span>
                 <span class="text-navy/60">Central London</span>
               </div>
-              <h3 class="text-lg font-bold text-navy">2-Bedroom Apartment Full 2-Coat Repaint</h3>
+              <h3 class="text-lg font-bold text-navy">Interior &amp; Turnover Painting</h3>
               <p class="text-sm text-navy/75">
-                Floor/fixture protection, patching and caulking, 2 coats on ceilings, walls, baseboards, and doors—plus bonding primer and 2 coats on steel door frames and vents.
+                Floor and fixture protection, patching and caulking, multi-coat finishes on ceilings, walls, baseboards, and doors—plus bonding primer and enamel on metal frames and vents.
               </p>
             </div>
             <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
               <span class="font-semibold text-navy">3–5 Days</span>
-              <button type="button" onclick="loadGalleryIntoComparison('2-Bedroom Apartment 2-Coat Repaint — Central London', 'Two full coats across ceilings, walls, baseboards, doors, and bonded interior metal surfaces.')" class="font-display font-bold text-navy hover:text-gold-dark">
+              <button type="button" onclick="loadPhotoComparison('Interior & Turnover Painting — Central London', 'Clean prep and multi-coat finishes across ceilings, walls, baseboards, doors, and metal surfaces.', 'images/painting-before.jpg', 'images/painting-after.jpg')" class="font-display font-bold text-navy hover:text-gold-dark">
                 Inspect in Slider ↑
               </button>
             </div>
@@ -582,12 +667,12 @@
               </div>
               <h3 class="text-lg font-bold text-navy">Kitchen Refresh &amp; Tile Backsplash</h3>
               <p class="text-sm text-navy/75">
-                Cabinet alignment, countertop installation, precision tile backsplash, trim finishing, and washable 2-coat wall and ceiling paint.
+                Cabinet alignment, countertop installation, precision tile backsplash, trim finishing, and washable multi-coat wall and ceiling paint.
               </p>
             </div>
             <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
               <span class="font-semibold text-navy">1–3 Weeks</span>
-              <button type="button" onclick="loadGalleryIntoComparison('Kitchen Refresh & Tile Backsplash — Old North, London', 'Clean cabinetry alignment, crisp backsplash tile lines, and durable washable finishes.')" class="font-display font-bold text-navy hover:text-gold-dark">
+              <button type="button" onclick="loadPhotoComparison('Kitchen Refresh & Tile Backsplash — Old North, London', 'Clean cabinetry alignment, crisp backsplash tile lines, and durable washable finishes.', 'images/kitchen-before.jpg', 'images/kitchen-after.jpg')" class="font-display font-bold text-navy hover:text-gold-dark">
                 Inspect in Slider ↑
               </button>
             </div>
@@ -606,7 +691,7 @@
             </div>
             <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
               <span class="font-semibold text-navy">3–5 Weeks</span>
-              <button type="button" onclick="loadGalleryIntoComparison('Finished Basement Living Zone — South London', 'Bright, finished basement walls, trim, and flooring with clean architectural lines.')" class="font-display font-bold text-navy hover:text-gold-dark">
+              <button type="button" onclick="loadPhotoComparison('Finished Basement Living Zone — South London', 'Bright, finished basement walls, trim, and flooring with clean architectural lines.', 'images/painting-before.jpg', 'images/painting-after.jpg')" class="font-display font-bold text-navy hover:text-gold-dark">
                 Inspect in Slider ↑
               </button>
             </div>
@@ -615,17 +700,17 @@
           <div class="project-card bg-white rounded-2xl overflow-hidden shadow-card border border-softslate flex flex-col justify-between" data-category="painting">
             <div class="p-6 space-y-3">
               <div class="flex items-center justify-between text-xs font-display font-bold">
-                <span class="text-gold-dark">Apartment Painting</span>
+                <span class="text-gold-dark">Painting</span>
                 <span class="text-navy/60">London, ON</span>
               </div>
               <h3 class="text-lg font-bold text-navy">Metal Door Frames, Vents &amp; Trim Enamel</h3>
               <p class="text-sm text-navy/75">
-                Degreasing, adhesion bonding primer, and two durable enamel coats on hollow-metal apartment frames, radiator covers, and wood trim.
+                Degreasing, adhesion bonding primer, and two durable enamel coats on hollow-metal frames, radiator covers, and wood trim.
               </p>
             </div>
             <div class="px-6 py-3.5 bg-warmwhite border-t border-softslate flex items-center justify-between text-xs">
-              <span class="font-semibold text-navy">Included in Repaints</span>
-              <button type="button" onclick="loadGalleryIntoComparison('Metal Door Frames & Trim Enamel — London, ON', 'Degreased and primed metal surfaces finished with two smooth coats of durable enamel.')" class="font-display font-bold text-navy hover:text-gold-dark">
+              <span class="font-semibold text-navy">Included in Painting</span>
+              <button type="button" onclick="loadPhotoComparison('Metal Door Frames & Trim Enamel — London, ON', 'Degreased and primed metal surfaces finished with two smooth coats of durable enamel.', 'images/painting-before.jpg', 'images/painting-after.jpg')" class="font-display font-bold text-navy hover:text-gold-dark">
                 Inspect in Slider ↑
               </button>
             </div>
@@ -705,7 +790,7 @@
               <select id="estProjectType" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm font-medium text-navy focus:outline-none focus:border-gold">
                 <option value="bathroom">Full-Gut Bathroom Remodel (Demo + New Install)</option>
                 <option value="tub">Alcove Tub &amp; Surround Replacement</option>
-                <option value="painting">2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)</option>
+                <option value="painting">Painting (Walls, Trim, Doors &amp; Metal)</option>
                 <option value="kitchen">Kitchen Remodel &amp; Finishes</option>
                 <option value="basement">Basement Finishing / Remodel</option>
               </select>
@@ -836,9 +921,9 @@
           </div>
 
           <div class="bg-white rounded-2xl p-6 border border-softslate shadow-card space-y-2">
-            <h3 class="text-base font-bold text-navy">What do your apartment repaints cover?</h3>
+            <h3 class="text-base font-bold text-navy">What does your painting service cover?</h3>
             <p class="text-sm text-navy/75 leading-relaxed">
-              Our standard 2-bedroom apartment repaint (~850–1,000 sq. ft.) covers surface prep, patching/caulking, and 2 coats on ceilings, walls, baseboards, and doors—plus bonding primer and 2 coats on interior metal door frames and vents.
+              Our painting work covers surface prep, patching/caulking, and multi-coat finishes on ceilings, walls, baseboards, and doors—plus bonding primer and enamel on interior metal door frames and vents.
             </p>
           </div>
 
@@ -850,7 +935,6 @@
           </div>
         </div>
 
-        <!-- Client & Property Manager Feedback -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           <div class="bg-white rounded-2xl p-6 border border-softslate shadow-card space-y-3">
             <p class="text-sm text-navy/80 leading-relaxed">
@@ -861,7 +945,7 @@
 
           <div class="bg-white rounded-2xl p-6 border border-softslate shadow-card space-y-3">
             <p class="text-sm text-navy/80 leading-relaxed">
-              “For unit turnovers, having ceilings, walls, trim, and metal door frames handled properly with two full coats saves us real headaches.”
+              “For unit turnovers, having ceilings, walls, trim, and metal door frames handled properly with clean multi-coat painting saves us real headaches.”
             </p>
             <div class="text-xs font-display font-bold text-gold-dark">Rental Property Owner • London, ON</div>
           </div>
@@ -930,7 +1014,7 @@
               <select id="quoteService" name="quoteService" class="w-full rounded-xl border border-navy/20 bg-warmwhite px-4 py-3 text-sm font-medium text-navy focus:outline-none focus:border-gold">
                 <option value="Full-Gut Bathroom Remodel">Full-Gut Bathroom Remodel</option>
                 <option value="Alcove Tub & Surround Replacement">Alcove Tub &amp; Surround Replacement</option>
-                <option value="2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)">2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)</option>
+                <option value="Painting">Painting</option>
                 <option value="Kitchen Remodel">Kitchen Remodel</option>
                 <option value="Basement Remodel">Basement Remodel</option>
               </select>
@@ -1068,16 +1152,47 @@
     const baBeforeLayer = document.getElementById('baBeforeLayer');
     const baHandle = document.getElementById('baHandle');
     const baRange = document.getElementById('baRange');
+    const baBeforeImg = document.getElementById('baBeforeImg');
+    const baAfterImg = document.getElementById('baAfterImg');
+    const baBeforeFallback = document.getElementById('baBeforeFallback');
+    const baAfterFallback = document.getElementById('baAfterFallback');
     let isDraggingBA = false;
 
-    function syncBeforeSvgWidth() {
+    function syncBeforeStageWidths() {
       if (!baContainer) return;
-      baContainer.style.setProperty('--ba-container-width', `${baContainer.clientWidth}px`);
+      const widthPx = baContainer.clientWidth;
+      baContainer.style.setProperty('--ba-container-width', `${widthPx}px`);
+      if (baBeforeImg && !baBeforeImg.classList.contains('hidden')) {
+        baBeforeImg.style.width = `${widthPx}px`;
+      }
+    }
+
+    function handleBaPhotoLoad(side) {
+      if (side === 'before' && baBeforeImg && baBeforeFallback) {
+        baBeforeImg.classList.remove('hidden');
+        baBeforeFallback.classList.add('hidden');
+        syncBeforeStageWidths();
+      }
+      if (side === 'after' && baAfterImg && baAfterFallback) {
+        baAfterImg.classList.remove('hidden');
+        baAfterFallback.classList.add('hidden');
+      }
+    }
+
+    function handleBaPhotoError(side) {
+      if (side === 'before' && baBeforeImg && baBeforeFallback) {
+        baBeforeImg.classList.add('hidden');
+        baBeforeFallback.classList.remove('hidden');
+      }
+      if (side === 'after' && baAfterImg && baAfterFallback) {
+        baAfterImg.classList.add('hidden');
+        baAfterFallback.classList.remove('hidden');
+      }
     }
 
     function setSliderPosition(percent) {
       const clamped = Math.max(5, Math.min(95, Number(percent) || 50));
-      syncBeforeSvgWidth();
+      syncBeforeStageWidths();
       baBeforeLayer.style.width = `${clamped}%`;
       baHandle.style.left = `${clamped}%`;
       baRange.value = clamped;
@@ -1121,9 +1236,13 @@
       setSliderPosition(baRange.value);
     });
 
-    function loadGalleryIntoComparison(title, caption) {
+    function loadPhotoComparison(title, caption, beforeSrc, afterSrc) {
       document.getElementById('baProjectTitle').textContent = title;
       document.getElementById('baProjectCaption').textContent = caption;
+      if (baBeforeImg && baAfterImg) {
+        baBeforeImg.src = beforeSrc;
+        baAfterImg.src = afterSrc;
+      }
       setSliderPosition(50);
       document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
     }
@@ -1146,12 +1265,12 @@
         note: 'Includes tear-out, plumbing valve/drain update, alcove tub or surround installation, and mildew-resistant sealing.'
       },
       painting: {
-        name: '2-Bedroom Apartment 2-Coat Repaint (Incl. Metal)',
+        name: 'Painting',
         baseLow: 3400,
         baseHigh: 4800,
         daysLow: 3,
         daysHigh: 5,
-        note: 'Includes prep, materials, and 2 coats on ceilings, walls, baseboards, doors, and bonded interior metal frames/vents.'
+        note: 'Includes prep, materials, and multi-coat finishes on ceilings, walls, baseboards, doors, and primed interior metal surfaces.'
       },
       kitchen: {
         name: 'Kitchen Remodel',
@@ -1371,7 +1490,7 @@
       document.body.removeChild(textarea);
     }
 
-    syncBeforeSvgWidth();
+    syncBeforeStageWidths();
     recalculateEstimate();
   </script>
 </body>
